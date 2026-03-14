@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher Rating</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4CAF50">
+
+<style>
+body{
+background:gray;
+text-align:center;
+margin-top:100px;
+font-family:Arial;
+}
+.box{
+background:white;
+padding:20px;
+width:300px;
+margin:auto;
+}
+input,button{
+width:90%;
+padding:8px;
+margin:5px;
+}
+button{
+background:skyblue;
+border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Teacher Rating</h2>
+
+<input type="text" id="student" placeholder="Student Name">
+<input type="text" id="teacher" placeholder="Teacher Name">
+<input type="number" id="rate" placeholder="Rating">
+
+<button onclick="checkratings()">Submit</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+function checkratings(){
+
+let teacher=document.getElementById("teacher").value;
+let student=document.getElementById("student").value;
+let ratings=document.getElementById("rate").value;
+
+let result="";
+
+if(ratings<50){
+result="LAWLAW!";
+}else{
+result="SAGAD BA!";
+}
+
+document.getElementById("result").innerHTML=
+"Teacher: "+teacher+"<br>"+
+"Student: "+student+"<br>"+
+"Rating: "+ratings+"<br>"+
+"Result: "+result;
+
+}
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>
